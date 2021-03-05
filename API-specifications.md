@@ -28,6 +28,7 @@ E.G. `https://smybteapi.thesmyler.fr/info` ->
 
 ## `/projection`
 This endpoints is subdivided and offers functionalities related to the Terra++ projections.
+In requests, geographic coordinates are encoded as `latitude,longitude` where latitude and longitude are in decimal degrees, encoded as finite 64 bit floating point values (e.g. `45.18,175.623`), and Minecraft coordinates are encoded as `x,z` where x and z are block coordinates, encoded as 64 bit floating point values (e.g. `1847.0,18.67`)..
 
 ### `/projection/toGeo`
 _`Available since 0.0.7`_
@@ -35,14 +36,15 @@ _`Available since 0.0.7`_
 Converts Minecraft coordinates to latitude and longitude.
 <br>
 **Parameters:**
-* `mcpos` (can be present multiple times) Position in the Minecraft world, formatted as `{x},{z}` where x and z are 64 bits floating points values
+* `mcpos` (can be present multiple times) Minecraft coordinates to convert
 
 <br>
 
 **Returns:**
 <br>
-* `mc_positions` a list containing one entry for each time `mcpos` was specified in the request. Each entry is either a list containing two 64 bits floating points values, the first one being latitude and the second one being longitude, or null if the specified point was out the projection's bounds.
-* `total` an integer counting the number of time `mcpos` was specified in the r`success` an integer counting the number of point which were successfully projected.
+* `geo_positions` a list containing one entry for each time `mcpos` was specified in the request. Each entry is either a list containing latitude and longitude as two 64 bits floating points values, or null if the specified point was out the projection's bounds.
+* `total` an integer counting the number of time `mcpos` was specified in the request.
+* `success` an integer counting the number of point which were successfully projected.
 * `out_of_bounds` an integer counting the number of point which were out of the projection's bounds and were not projected.
 
 E.G. `https://smybteapi.thesmyler.fr/projection/toGeo?mcpos=2851824,-5050670&mcpos=11571988,-6472387&mcpos=10000000000000,-1000000000` -> 
@@ -62,29 +64,29 @@ E.G. `https://smybteapi.thesmyler.fr/projection/toGeo?mcpos=2851824,-5050670&mcp
 ### `/projection/fromGeo`
 _`Available since 0.0.7`_
 <br>
-Converts latitude and longitude to  coordinates to latitude and longitude.
+Converts latitude and longitude to Minecraft block coordinates.
 <br>
 **Parameters:**
-* `mcpos` (can be present multiple times) Position in the Minecraft world, formatted as `{x},{z}` where x and z are 64 bits floating points values
+* `geopos` (can be present multiple times) Geographic coordinates to convert
 
 <br>
 
 **Returns:**
 <br>
-* `mc_positions` a list containing one entry for each time `mcpos` was specified in the request. Each entry is either a list containing two 64 bits floating points values, the first one being latitude and the second one being longitude, or null if the specified point was out the projection's bounds.
-* `total` an integer counting the number of time `mcpos` was specified in the r`success` an integer counting the number of point which were successfully projected.
+* `mc_positions` a list containing one entry for each time `geopos` was specified in the request. Each entry is either a list containing x and z as two 64 bits floating points values, or null if the specified point was out the projection's bounds.
+* `total` an integer counting the number of time `geopos` was specified in the request.
+* `success` an integer counting the number of point which were successfully projected.
 * `out_of_bounds` an integer counting the number of point which were out of the projection's bounds and were not projected.
 
-E.G. `https://smybteapi.thesmyler.fr/projection/toGeo?mcpos=2851824,-5050670&mcpos=11571988,-6472387&mcpos=10000000000000,-1000000000` -> 
+E.G. `https://smybteapi.thesmyler.fr/projection/fromGeo?geopos=48.864716,2.349014&geopos=39.9075000,116.3972300` -> 
 ```json
 {
-   "geo_positions": [
-      [48.86471138417888, 2.3490083011787912],
-      [39.907499316999925, 116.39722635370677],
-      null
+   "mc_positions": [
+      [2851824.5980688347, -5050670.37323142],
+      [1.1571988173618957E7, -6472387.375809908]
    ],
-   "total":3,
-   "success":2,
-   "out_of_bounds":1
+   "total": 2,
+   "success": 2,
+   "out_of_bounds": 0
 }
 ```
