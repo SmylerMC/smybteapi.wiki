@@ -6,5 +6,5 @@ Content
 - [Specifications](https://github.com/SmylerMC/smyler-bte-api/wiki)
   - [`/info`](https://github.com/SmylerMC/smyler-bte-api/wiki/API-specifications#info)
   - [`/projection`](https://github.com/SmylerMC/smyler-bte-api/wiki/API-specifications#projection)
-   - [`/projection/toGeo`](https://github.com/SmylerMC/smyler-bte-api/wiki/API-specifications#projectiontogeo)
-   - [`/projection/fromGeo`](https://github.com/SmylerMC/smyler-bte-api/wiki/API-specifications#projectionfromgeo)
+    - [`/projection/toGeo`](https://github.com/SmylerMC/smyler-bte-api/wiki/API-specifications#projectiontogeo)
+    - [`/projection/fromGeo`](https://github.com/SmylerMC/smyler-bte-api/wiki/API-specifications#projectionfromgeo)
