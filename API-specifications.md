@@ -10,17 +10,17 @@ _`Available since 0.0.2`_
 <br>
 Returns information about the API instance in use.
 <br>
-E.G. `https://smybteapi.thesmyler.fr/info` -> 
+E.G. `https://smybteapi.smyler.net/info` -> 
 ```json
 {
    "software-version": "1.0.9",
    "software-license": "MIT License",
    "software-credit": "SmylerMC \u003csmyler@mail.com\u003e",
    "software-repo": "https://github.com/SmylerMC/smyler-bte-api",
-   "instance-name": "Main SmyBTE API instance at smybteapi.thesmyler.fr",
+   "instance-name": "Main SmyBTE API instance at smybteapi.smyler.net",
    "instance-administrator": "SmylerMC \u003csmyler@mail.com\u003e",
    "instance-info": "Ask for information on the BTE development hub discord",
-   "host":"smybteapi.thesmyler.fr",
+   "host":"smybteapi.smyler.net",
    "client":"88.164.41.70",
    "user-agent":"Mozilla/5.0 (X11; Linux x86_64; rv:75.0) Gecko/20100101 Firefox/75.0"
 }
@@ -47,7 +47,7 @@ Converts Minecraft coordinates to latitude and longitude.
 * `success` an integer counting the number of point which were successfully projected.
 * `out_of_bounds` an integer counting the number of point which were out of the projection's bounds and were not projected.
 
-E.G. `https://smybteapi.thesmyler.fr/projection/toGeo?mcpos=2851824,-5050670&mcpos=11571988,-6472387&mcpos=10000000000000,-1000000000` -> 
+E.G. `https://smybteapi.smyler.net/projection/toGeo?mcpos=2851824,-5050670&mcpos=11571988,-6472387&mcpos=10000000000000,-1000000000` -> 
 ```json
 {
    "geo_positions": [
@@ -78,7 +78,7 @@ Converts latitude and longitude to Minecraft block coordinates.
 * `success` an integer counting the number of point which were successfully projected.
 * `out_of_bounds` an integer counting the number of point which were out of the projection's bounds and were not projected.
 
-E.G. `https://smybteapi.thesmyler.fr/projection/fromGeo?geopos=48.864716,2.349014&geopos=39.9075000,116.3972300` -> 
+E.G. `https://smybteapi.smyler.net/projection/fromGeo?geopos=48.864716,2.349014&geopos=39.9075000,116.3972300` -> 
 ```json
 {
    "mc_positions": [
